@@ -1,13 +1,14 @@
 ---
 name: oci-tenant-lookup
-display_name: "OCI 租户反查（IP → 租户/实例）"
-description: 按 IP 反查 Oracle Cloud(OCI) 里的 IP 属于哪个租户/实例，四层取证（本地实例快照 → 面板节点表 → worker 历史 dump → OCI API 实连复核），输出结论并标注置信度。当需要"这个 IP 是哪个租户的/谁的机器/哪台实例"、怀疑 IP 被回收易主、要把节点 IP 溯源到租户账号、批量核账各租户实例与面板节点是否对得上、或验证某个 IP 是否还在自己管下时使用。核心做法：先用前缀和本地快照把范围缩到 1-2 个租户，再拿该租户自己的 OCI API 凭证实连 list_instances 逐台比对 VNIC 公/私网 IP，命中即铁证；未命中时用 --deep 全量扫并报告覆盖度（租户数/实例数/失败数），绝不把"没查到"说成"不存在"。触发词: IP 查租户、这个 IP 是谁的、反查租户、IP 归属、找 IP 对应哪个租户、IP 对应哪个实例、IP 是不是被封了易主、节点 IP 溯源、批量核对 IP 归属、查某台机器属于哪个账号。
-description_en: "Reverse-lookup which Oracle Cloud (OCI) tenancy and instance a given IPv4 belongs to, using four layers of evidence (local instance snapshot -> panel node table -> worker history dump -> live OCI API check via list_instances and VNIC comparison) and reporting a confidence level. Use when asked whose machine an IP is, which tenancy/instance an IP maps to, when an IP may have been reclaimed and reassigned, when tracing node IPs back to tenancy accounts, or when batch-reconciling instance inventories against a panel node table. Never reports 'not found' without coverage stats, and never treats 'not live-confirmed' as 'confirmed'."
-license: Complete terms in LICENSE.txt
-allowed-tools:
-disable: false
-version: 1.0.0
-agent_created: true
+description: "按 IP 反查 Oracle Cloud(OCI) 里的 IP 属于哪个租户/实例，四层取证（本地实例快照 → 面板节点表 → worker 历史 dump → OCI API 实连复核），输出结论并标注置信度。当需要\"这个 IP 是哪个租户的/谁的机器/哪台实例\"、怀疑 IP 被回收易主、要把节点 IP 溯源到租户账号、批量核账各租户实例与面板节点是否对得上、或验证某个 IP 是否还在自己管下时使用。核心做法：先用前缀和本地快照把范围缩到 1-2 个租户，再拿该租户自己的 OCI API 凭证实连 list_instances 逐台比对 VNIC 公/私网 IP，命中即铁证；未命中时用 --deep 全量扫并报告覆盖度（租户数/实例数/失败数），绝不把\"没查到\"说成\"不存在\"。触发词: IP 查租户、这个 IP 是谁的、反查租户、IP 归属、找 IP 对应哪个租户、IP 对应哪个实例、IP 是不是被封了易主、节点 IP 溯源、批量核对 IP 归属、查某台机器属于哪个账号。"
+description_zh: 按 IP 反查 Oracle Cloud(OCI) 的租户与实例归属。
+description_en: Reverse-lookup which Oracle Cloud (OCI) tenancy and instance a given IPv4 belongs to, using four layers of evidence (local instance snapshot, panel node table, worker history dump, and live OCI API calls comparing VNIC public/private IPs) and reporting a confidence level. Use when asked whose machine an IP is, which tenancy or instance an IP maps to, when an IP may have been reclaimed and reassigned, when tracing node IPs back to tenancy accounts, or when batch-reconciling instance inventories against a panel node table. Never reports not-found without coverage stats, and never treats not-live-confirmed as confirmed.
+display_name: OCI 租户反查（IP → 租户/实例）
+display_name_en: OCI Tenant Lookup (IP to Tenancy)
+license: MIT
+metadata:
+  version: 1.0.0
+  author: joe12801
 ---
 
 # OCI Tenant Lookup - 按 IP 反查租户

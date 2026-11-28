@@ -1,7 +1,10 @@
 ---
 name: cert-renew-cronfix
-description: 批量诊断并修复 Linux 服务器上 acme.sh/Let's Encrypt 证书自动续期失效的问题。当出现节点/网站 TLS 证书过期(crt 报 certificate has expired)、但服务器上已配置 crontab 定时续期却没生效时使用。典型根因是 cron 环境下 HOME 为空导致脚本中 ~/.acme.sh 展开成 /.acme.sh。支持批量 SSH 连接多台服务器、跳过无法连接的主机、自动备份+修复+触发续期+验证。触发词: 证书过期、证书续期失败、acme.sh 没有更新、cron 续期没效果、批量修复证书、certificate has expired、批量修 crt。
-agent_created: true
+description: "批量诊断并修复 Linux 服务器上 acme.sh/Let's Encrypt 证书自动续期失效的问题。当出现节点/网站 TLS 证书过期(crt 报 certificate has expired)、但服务器上已配置 crontab 定时续期却没生效时使用。典型根因是 cron 环境下 HOME 为空导致脚本中 ~/.acme.sh 展开成 /.acme.sh。支持批量 SSH 连接多台服务器、跳过无法连接的主机、自动备份+修复+触发续期+验证。触发词: 证书过期、证书续期失败、acme.sh 没有更新、cron 续期没效果、批量修复证书、certificate has expired、批量修 crt。"
+license: MIT
+metadata:
+  version: 1.0.0
+  author: joe12801
 ---
 
 # Cert Renew Cronfix - 证书续期 Cron 失效批量修复

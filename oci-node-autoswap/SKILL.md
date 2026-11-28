@@ -1,7 +1,10 @@
 ---
 name: oci-node-autoswap
-description: 为 Oracle Cloud(OCI) 代理节点搭建"被国内封锁时自动更换 IP 和端口"的完整系统，支持单节点与全量多节点(几十上百个)统一调度；另含节点重装系统(替换启动卷)工具。当节点从国内访问不了、需要自动换 IP 换端口、批量检测所有服务器是否被封、节点系统损坏要重装/恢复干净系统/换官方镜像、或要把换 IP 换成可复用自动化时使用。核心策略：端口优先(+1递增)→端口用尽/整机被封才换IP→换IP后从国内验证新IP是否也被封→切换后同步面板数据库(node表 offset_port_user/node_ip)与 Cloudflare A 记录→搞不定就跳过并冷却(异常隔离)。重装系统用 OCI 原生 Replace Boot Volume(UpdateInstance)，实例 OCID/IP 不变但配置清空，只支持 Linux 同发行版同架构。部署在国内探测节点(如飞牛NAS/国内云主机)上用 cron 定时探测。触发词: 节点被封自动换IP、被封换端口、自动换IP端口、节点不通自动切换、所有服务器定时检测、批量换IP端口、OCI换IP自动化、Cloudflare A记录自动更新、端口累加、代理端口被封、国内访问不了自动换、节点重装系统、换启动卷、OCI重装、恢复干净系统。
-agent_created: true
+description: "为 Oracle Cloud(OCI) 代理节点搭建\"被国内封锁时自动更换 IP 和端口\"的完整系统，支持单节点与全量多节点(几十上百个)统一调度；另含节点重装系统(替换启动卷)工具。当节点从国内访问不了、需要自动换 IP 换端口、批量检测所有服务器是否被封、节点系统损坏要重装/恢复干净系统/换官方镜像、或要把换 IP 换成可复用自动化时使用。核心策略：端口优先(+1递增)→端口用尽/整机被封才换IP→换IP后从国内验证新IP是否也被封→切换后同步面板数据库(node表 offset_port_user/node_ip)与 Cloudflare A 记录→搞不定就跳过并冷却(异常隔离)。重装系统用 OCI 原生 Replace Boot Volume(UpdateInstance)，实例 OCID/IP 不变但配置清空，只支持 Linux 同发行版同架构。部署在国内探测节点(如飞牛NAS/国内云主机)上用 cron 定时探测。触发词: 节点被封自动换IP、被封换端口、自动换IP端口、节点不通自动切换、所有服务器定时检测、批量换IP端口、OCI换IP自动化、Cloudflare A记录自动更新、端口累加、代理端口被封、国内访问不了自动换、节点重装系统、换启动卷、OCI重装、恢复干净系统。"
+license: MIT
+metadata:
+  version: 1.0.0
+  author: joe12801
 ---
 
 # OCI Node AutoSwap - 节点被封自动换 IP + 端口
