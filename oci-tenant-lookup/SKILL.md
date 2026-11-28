@@ -1,6 +1,12 @@
 ---
 name: oci-tenant-lookup
+display_name: "OCI 租户反查（IP → 租户/实例）"
 description: 按 IP 反查 Oracle Cloud(OCI) 里的 IP 属于哪个租户/实例，四层取证（本地实例快照 → 面板节点表 → worker 历史 dump → OCI API 实连复核），输出结论并标注置信度。当需要"这个 IP 是哪个租户的/谁的机器/哪台实例"、怀疑 IP 被回收易主、要把节点 IP 溯源到租户账号、批量核账各租户实例与面板节点是否对得上、或验证某个 IP 是否还在自己管下时使用。核心做法：先用前缀和本地快照把范围缩到 1-2 个租户，再拿该租户自己的 OCI API 凭证实连 list_instances 逐台比对 VNIC 公/私网 IP，命中即铁证；未命中时用 --deep 全量扫并报告覆盖度（租户数/实例数/失败数），绝不把"没查到"说成"不存在"。触发词: IP 查租户、这个 IP 是谁的、反查租户、IP 归属、找 IP 对应哪个租户、IP 对应哪个实例、IP 是不是被封了易主、节点 IP 溯源、批量核对 IP 归属、查某台机器属于哪个账号。
+description_en: "Reverse-lookup which Oracle Cloud (OCI) tenancy and instance a given IPv4 belongs to, using four layers of evidence (local instance snapshot -> panel node table -> worker history dump -> live OCI API check via list_instances and VNIC comparison) and reporting a confidence level. Use when asked whose machine an IP is, which tenancy/instance an IP maps to, when an IP may have been reclaimed and reassigned, when tracing node IPs back to tenancy accounts, or when batch-reconciling instance inventories against a panel node table. Never reports 'not found' without coverage stats, and never treats 'not live-confirmed' as 'confirmed'."
+license: Complete terms in LICENSE.txt
+allowed-tools:
+disable: false
+version: 1.0.0
 agent_created: true
 ---
 
@@ -11,6 +17,38 @@ agent_created: true
 给一个 IPv4，回答三个问题：**属于哪个租户、哪台实例、现在还在不在**。
 
 关键点：这不是 whois 查询。whois 只能告诉你 IP 属于 Oracle 的哪个网段，**同一网段下有几十上百个租户**，必须拿每个租户自己的 OCI 凭证进去 `list_instances` + 比对 VNIC IP 才能定论。本技能就是把这件事做成一条命令。
+
+## 快速开始（首次使用必读）
+
+技能本身不含任何数据，**必须指向你自己的四层数据**。一份都不配时脚本会直接报错退出，而不是返回一个假的"未找到"。
+
+```bash
+cd ~/.workbuddy/skills/oci-tenant-lookup    # 或你安装到的位置
+
+# 1) 生成配置
+cp assets/config.example.json assets/config.json
+
+# 2) 编辑 config.json，填你手上有的那几层（填几层查几层）
+#    tenants      OCI 租户凭据清单 _tenants.json   ← 实连定论必需，没有它只能给"仅本地"结论
+#    snapshot     实例快照 tenant_instances.json   ← 最快，但会过期
+#    nodes        面板节点 _all_nodes.json         ← 查是否已接入面板
+#    worker_dump  oci-worker mysqldump .sql        ← 历史归属
+#    sdk_path     oci python sdk 目录              ← 没 pip install oci 时指定
+
+# 3) 查
+python scripts/ip_tenant_lookup.py --ip 203.0.113.10
+```
+
+不想建配置文件也行，直接传命令行参数：
+
+```bash
+python scripts/ip_tenant_lookup.py --ip 203.0.113.10 --snapshot /path/to/tenant_instances.json
+python scripts/ip_tenant_lookup.py --ip 203.0.113.10 --tenants /path/to/_tenants.json   # 实连
+```
+
+**依赖**：Python 3.8+，实连需要 `pip install oci`（或用 `--sdk-path` 指向 SDK 目录）。
+
+**数据结构不清楚？** 见 [references/architecture.md](references/architecture.md)，里面有每一层文件的字段说明与最小样例。
 
 ## 何时使用
 

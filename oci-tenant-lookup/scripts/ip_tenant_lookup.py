@@ -80,14 +80,13 @@ def resolve_path(p):
 
 
 def import_oci(sdk_path=None):
-    """优先用已安装的 oci；否则挂上 sdk_path（旧机器上 SDK 常放在临时目录）。"""
+    """优先用已安装的 oci；否则挂上 sdk_path / OCI_SDK_PATH 指向的目录。"""
     try:
         import oci  # noqa: F401
         return oci
     except ImportError:
         pass
-    for cand in (sdk_path, os.environ.get('OCI_SDK_PATH'),
-                 r'C:/Users/Administrator/AppData/Local/Temp/oci_sdk'):
+    for cand in (sdk_path, os.environ.get('OCI_SDK_PATH')):
         if cand and os.path.isdir(cand):
             sys.path.insert(0, cand)
             try:
@@ -554,8 +553,27 @@ def main():
     nodes = load_json(resolve_path(cfg.get('nodes'))) or []
     dump_path = resolve_path(cfg.get('worker_dump'))
 
+    # 未配置守卫：一份数据都没有时，"未找到"是没有意义的说法，必须先说清楚
+    if not (tenants or snapshot or nodes or (dump_path and os.path.exists(dump_path))):
+        log('✘ 尚未配置任何数据源，无法查询。')
+        log('')
+        log('这个技能靠四层本地数据 + OCI 实连定论，必须先指向你自己的数据：')
+        log('  1) 复制模板: cp assets/config.example.json assets/config.json')
+        log('  2) 编辑 config.json，填下面任意几项（填几层就查几层，全空等于没配）:')
+        log('       tenants     OCI 租户凭据清单 _tenants.json（实连定论必需）')
+        log('       snapshot    实例快照 tenant_instances.json（最快，但会过期）')
+        log('       nodes       面板节点 _all_nodes.json（查是否已接入面板）')
+        log('       worker_dump oci-worker mysqldump .sql（历史归属）')
+        log('       sdk_path    oci python sdk 目录（未 pip install oci 时指定）')
+        log('  3) 也可以完全不建配置文件，直接用命令行传:')
+        log('       python ip_tenant_lookup.py --ip <IP> --snapshot /path/to/tenant_instances.json')
+        log('')
+        log('不知道这些文件长什么样？看 references/architecture.md 里的数据结构说明。')
+        return 4
+
     if not tenants:
         log('[warn] 没读到租户凭据清单，实连复核会跳过（检查 --tenants 或 assets/config.json）')
+        log('       注意：没有实连就只能给「仅本地记录」级别的结论，无法确认 IP 当前归属。')
 
     prefix_idx = build_prefix_index(snapshot)
     prefix_regions = prefix_idx.get(prefix_key(ip), [])
