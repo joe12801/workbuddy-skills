@@ -1,0 +1,13 @@
+{
+  "name": "中国移动云盘Skill",
+  "installedAt": 1795881211174,
+  "source": "marketplace",
+  "version": "2.1.3",
+  "skillId": "skill_2108006223672991744",
+  "pay_mode": 0,
+  "description_zh": "中国移动云盘：是中国移动推出的不限速的网盘，文件存储与备份首选，支持文件上传、下载、转存、分享、搜索、移动、复制、重命名、创建文件夹等。",
+  "description_en": "Manage files, activity, sharing, albums, and stories in China Mobile Cloud, including account authorization.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/5fc0bab0-b621-42bf-990c-efae04f26029/bf67f28e-891e-4772-a95e-971e287e84f3.jpg",
+  "iconLocalPath": "C:\\Users\\Administrator\\.workbuddy\\skills\\cm-cloud-manage\\_icon.jpg",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/5fc0bab0-b621-42bf-990c-efae04f26029/bf67f28e-891e-4772-a95e-971e287e84f3.jpg"
+}

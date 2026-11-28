@@ -1,0 +1,55 @@
+{
+  "_comment": "复制为 config.json 并填入真实值。放到探测节点的工作目录（如 /vol1/1000/node_swap/）。权限建议 chmod 600。",
+  "node": {
+    "label": "jd33",
+    "_label_note": "节点显示名，用于日志/通知/OCI display_name；不填则用 domain"
+  },
+  "domain": "jd33.example.com",
+  "proxy_port": 10038,
+  "_proxy_port_note": "仅作兜底初值；实际游标以 state.json 的 port_cursor 为准",
+  "fail_threshold": 3,
+  "_fail_threshold_note": "连续探测失败 N 次才触发切换（cron 每5分钟，3次≈15分钟），防抖动误判",
+  "port_pool": {
+    "start": 10030,
+    "end": 65535,
+    "max_ip_swaps": 5,
+    "_note": "端口池：被封先端口+1；超过 end 才换IP；换IP后重置到 start；新IP若也被封最多连续换 max_ip_swaps 个"
+  },
+  "oci": {
+    "user": "ocid1.user.oc1..YOUR_USER_OCID",
+    "tenancy": "ocid1.tenancy.oc1..YOUR_TENANCY_OCID",
+    "fingerprint": "XX:XX:...:YOUR_FINGERPRINT",
+    "key_file": "/绝对路径/oci_key.pem",
+    "region": "ap-tokyo-1",
+    "private_ip_id": "ocid1.privateip.oc1.ap-tokyo-1.YOUR_PRIVATE_IP_ID",
+    "_note": "从面板/备份的 oci_user 表读取；key_file 是 API 私钥 PEM。region 必须与账号一致。必须是 EPHEMERAL 公网IP，RESERVED 会被拒绝。"
+  },
+  "cf": {
+    "token": "YOUR_CLOUDFLARE_TOKEN",
+    "zone_id": "YOUR_ZONE_ID",
+    "_note": "token 需 Zone:DNS 编辑权限；zone_id 是域名的 Zone ID（不是 A 记录 ID）"
+  },
+  "server": {
+    "host": "jd33.example.com",
+    "port": 22,
+    "user": "root",
+    "password": "YOUR_SSH_PASSWORD",
+    "_note": "目标节点 SSH。换IP后脚本会自动改用新IP直连绕过DNS缓存。"
+  },
+  "database": {
+    "enabled": true,
+    "host": "YOUR_DB_HOST",
+    "port": 3306,
+    "user": "YOUR_DB_USER",
+    "password": "YOUR_DB_PASSWORD",
+    "database": "YOUR_DB_NAME",
+    "node_server": "jd33.example.com",
+    "_note": "面板MySQL；按 server 字段定位 node 行，切换后 UPDATE offset_port_user + node_ip。不需要可设 enabled=false。"
+  },
+  "telegram": {
+    "enabled": false,
+    "bot_token": "",
+    "chat_id": "",
+    "_note": "可选：开启后每次切换推送结果（策略/新旧端口IP/验证结果）"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "PCB 布局自查清单",
+  "installedAt": 1795720918636,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2118321066561736704",
+  "pay_mode": 0,
+  "examples_zh": [
+    "帮我过一遍 PCB 布局，重点电源和 USB",
+    "这块板 EMC 测不过，布局可能哪里有问题",
+    "打板前帮我自查一遍布局"
+  ],
+  "examples_en": [
+    "Review my PCB layout focusing on power and USB",
+    "EMC test failed - what layout issues should I check?",
+    "Check my board before fab"
+  ],
+  "description_zh": "PCB 布局阶段的自查清单：9 大类（电源布局与去耦电容位置/回流路径与地平面/晶振与时钟走线/高速信号与阻抗/EMC 与 ESD 器件摆放/散热与热设计/接口与连接器/LED 与指示/装配工艺），每项带严重级别（必改/待确认/提示）、检查内容与典型事故。审查对象是 layout 阶段的 PCB，与 hw-review-checklist（原理图审查）互补——原理图对了布局错了照样翻车。",
+  "description_en": "PCB layout stage self-review checklist - 9 categories (power placement and decoupling position, return path and ground plane, crystal and clock routing, high-speed signals and impedance, EMC and ESD component placement, thermal design, connectors, indicators, assembly). Each item carries severity (must-fix/confirm/info), what to check and typical failure stories. Complements hw-review-checklist (schematic review).",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/43370fe1-5358-4b56-ab36-5825badbd41a/5a7c89d8-93e9-475f-91c1-e5453feaa768.png",
+  "iconLocalPath": "C:\\Users\\Administrator\\.workbuddy\\skills\\hw-pcb-review\\_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/43370fe1-5358-4b56-ab36-5825badbd41a/5a7c89d8-93e9-475f-91c1-e5453feaa768.png"
+}

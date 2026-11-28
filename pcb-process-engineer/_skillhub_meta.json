@@ -1,0 +1,11 @@
+{
+  "name": "PCB 工艺工程师",
+  "installedAt": 1795696743611,
+  "source": "marketplace",
+  "version": "1.6.6",
+  "skillId": "skill_2098089002121707520",
+  "pay_mode": 0,
+  "description_zh": "帮助线路板同事解读和学习线路板工艺知识，设计流程和方法。",
+  "description_en": "Helps PCB colleagues understand and learn PCB fabrication process knowledge, and the design workflow and methods.",
+  "iconSource": "letter:auto"
+}

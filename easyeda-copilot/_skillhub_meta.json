@@ -1,0 +1,23 @@
+{
+  "name": "嘉立创EDA助手",
+  "installedAt": 1795696776751,
+  "source": "marketplace",
+  "version": "1.5.0",
+  "skillId": "skill_2123002735619002368",
+  "pay_mode": 0,
+  "examples_zh": [
+    "把当前原理图里所有 0603 电阻的位号批量改成 R1xx 的格式",
+    "帮我查一下 0.1uF 0402 的电容有哪些可选型号，列个表给我挑",
+    "读出当前 PCB 的板框尺寸和层数，并列出这个工程的所有文档"
+  ],
+  "examples_en": [
+    "Batch-rename every 0603 resistor designator in the current schematic to the R1xx pattern",
+    "Find candidate 0.1uF 0402 capacitors and list them in a table for me to choose",
+    "Read the board outline size and layer count, then list every document in the project"
+  ],
+  "description_zh": "通过本地 WebSocket 桥接驱动嘉立创EDA（EasyEDA）专业版：实时修改原理图与 PCB、管理工程、按型号或立创编号做元器件选型并把器件落到原理图、开发扩展，代码执行结果立刻可见。",
+  "description_en": "Drives the running EasyEDA desktop client through a local WebSocket bridge: edit schematics and PCBs, manage projects, select parts by MPN or LCSC number and place them into the schematic, and develop extensions, with results visible immediately.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/38696684-0e78-4940-9ad8-e4212ac7017b/64b7ebc2-7501-4f50-898e-a4342615d99d.png",
+  "iconLocalPath": "C:\\Users\\Administrator\\.workbuddy\\skills\\easyeda-copilot\\_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/38696684-0e78-4940-9ad8-e4212ac7017b/64b7ebc2-7501-4f50-898e-a4342615d99d.png"
+}

@@ -1,0 +1,17 @@
+{
+  "_comment": "本文件是配置样例。真实凭据请用环境变量或 scripts/cookie.txt 提供，不要提交到仓库。",
+  "quark": {
+    "cookie": "在此填入夸克网盘 Cookie（含 __pus / __puus / __kp / __kps 字段），或改用环境变量 QUARK_COOKIE",
+    "how_to_get": "运行 scripts/quark_qr_login.py 扫码，脚本会自动写入 scripts/cookie.txt"
+  },
+  "baidu": {
+    "how_to_auth": "bdpan login --qrcode --accept-disclaimer（或 bdpan login --json 走设备码）",
+    "remote_base": "/apps/bdpan"
+  },
+  "transfer": {
+    "workers": 2,
+    "exists_policy": "skip",
+    "tmpdir": "~/.quark2bdpan/tmp",
+    "state_dir": "~/.quark2bdpan/state"
+  }
+}

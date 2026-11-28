@@ -1,0 +1,8 @@
+{
+  "managedBy": "@openmotion/installer",
+  "installHome": "C:\\Users\\Administrator\\AppData\\Local\\openmotion",
+  "runtimeRoot": "C:\\Users\\Administrator\\AppData\\Local\\openmotion\\apps\\0.6.7-01e0fa71cc691b1b",
+  "version": "0.6.7",
+  "dataDirectory": "C:\\Users\\Administrator\\AppData\\Local\\openmotion\\data",
+  "host": "workbuddy"
+}

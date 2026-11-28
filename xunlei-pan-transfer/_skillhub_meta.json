@@ -1,0 +1,11 @@
+{
+  "name": "迅雷云盘转存助手",
+  "installedAt": 1795876992123,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2120733967807483904",
+  "pay_mode": 0,
+  "description_zh": "迅雷云盘网页端自动化转存助手：分享链接转存（自动清广告）→ 重新分享 → 取回新链接的完整链路，附带残留清理、分享管理与只读探针，基于 Playwright 持久化登录态，全程网页端操作。",
+  "description_en": "Xunlei Pan (pan.xunlei.com) web automation skill: transfer shared links to your drive (auto ad-cleanup), re-share and get the new link, plus residue cleanup, share management and read-only probes. Built on Playwright with persistent login, no file downloads.",
+  "iconSource": "letter:auto"
+}

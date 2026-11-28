@@ -1,0 +1,15 @@
+{
+  "slug": "pansou",
+  "name": "PanSou 网盘搜索",
+  "version": "1.1.6",
+  "installedAt": 1795877052942,
+  "source": "skillhub",
+  "namespace": "clawhub_212-mei",
+  "canonicalName": "@clawhub_212-mei/pansou",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\Administrator\\.workbuddy\\skills\\pansou__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png"
+}

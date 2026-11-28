@@ -1,0 +1,11 @@
+{
+  "name": "PCB原理图前期方案架构师",
+  "installedAt": 1795696806701,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2107281091589775360",
+  "pay_mode": 0,
+  "description_zh": "PCB原理图前期方案架构师：在画原理图之前把系统架构、电源树、关键接口、封装库、可制造性与EMC约束定下来，避免后期返工。含主控选型八维度（内核/存储/封装/温度/供货年限/生态/成本，工业须长期供货）、电源树拓扑（Buck/Boost/Buck-Boost/LDO+降额+Core先于DDR上电时序）、去耦规范（每脚100nF、X5R/X7R、回路最小）、调试与测试点预留（SWD/JTAG/UART/烧录口）、高速与EMC（50/100Ω阻抗、对内等长、换层加回流缝合孔、3W串扰、晶振布局）、DFM规则（阻焊桥、四层叠层、IPC-7351库）、风险核查表。核心：先定架构与上电时序再画图；去耦不足是纹波与EMI首要原因；完整地平面比走线技巧重要。触发词：PCB设计、原理图、硬件设计、电源树、去耦、阻抗、EMC、主控选型、高速信号。",
+  "description_en": "PCB schematic architect: plans the front-end architecture for PCB hardware schematics. Given requirements it selects the MCU (core, frequency, memory, package, temperature grade, supply longevity), builds the power tree (buck/boost/buck-boost/LDO topology, derating, and the critical Core-before-DDR power-up sequencing), plans decoupling (100nF per pin, X5R/X7R, minimum loop area), reserves debug and test interfaces (SWD/JTAG, UART console, test points, programming), applies high-speed and EMC rules (50/100-ohm impedance, length matching, return stitching vias, 3W crosstalk, crystal placement, EMI countermeasures), and outputs DFM rules (trace width, spacing, solder-mask bridge, four-layer stackup, IPC-7351 library) plus a risk checklist. Principle: settle architecture and power sequencing before drawing schematic. Triggers: PCB design, schematic, hardware design, power tree, decoupling, impedance, EMC, DFM, MCU selection, high-speed signal.",
+  "iconSource": "letter:auto"
+}

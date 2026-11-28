@@ -1,0 +1,14 @@
+{
+  "name": "easyeda-copilot",
+  "version": "1.5.0",
+  "description": "嘉立创EDA（EasyEDA）专业版 API 助手——最小内核：环境自检、文档资源自动补齐、WebSocket 桥接、元器件选型与 API 参考",
+  "type": "module",
+  "scripts": {
+    "server": "node scripts/bridge-server.mjs",
+    "check": "node scripts/check-env.mjs",
+    "fetch-assets": "node scripts/fetch-assets.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  }
+}

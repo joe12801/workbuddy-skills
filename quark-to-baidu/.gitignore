@@ -1,0 +1,22 @@
+# 账号凭据，绝不入库
+cookie.txt
+*_cookie.txt
+cookie*.txt
+config.json
+.env
+!config.example.json
+
+# 打包产物
+*.skill
+dist/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 运行时产物
+state/
+tmp/
+*.part
+*.log

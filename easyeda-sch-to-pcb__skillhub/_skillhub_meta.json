@@ -1,0 +1,15 @@
+{
+  "slug": "easyeda-sch-to-pcb",
+  "name": "立创EDA 原理图→PCB 全流程",
+  "version": "1.0.0",
+  "installedAt": 1795718016308,
+  "source": "skillhub",
+  "namespace": "user_8388a92d",
+  "canonicalName": "@user_8388a92d/easyeda-sch-to-pcb",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\Administrator\\.workbuddy\\skills\\easyeda-sch-to-pcb__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png"
+}
