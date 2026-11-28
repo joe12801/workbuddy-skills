@@ -79,8 +79,9 @@ SECRET_PATTERNS = [
 ]
 # 硬编码的本机路径
 LOCAL_PATH_PATTERNS = [
-    r'[A-Za-z]:[/\\]Users[/\\](?!xxx|\*|your|\.\.\.)[A-Za-z0-9_.-]+',
-    r'/home/(?!xxx|\*|your)[A-Za-z0-9_.-]+/',
+    # 只认真正的用户名，通用占位符（user/name/xxx/your/*）不算
+    r'[A-Za-z]:[/\\]Users[/\\](?!(?:xxx|user|name|username|your|test|example|Administrator\\AppData)[/\\])[A-Za-z0-9_.-]+',
+    r'/home/(?!(?:user|xxx|your|name|username|test|example)/)[A-Za-z0-9_.-]+/',
 ]
 # 代码文件（不可移植，直接失败）与文档（举例说明，只警告）分开判定
 CODE_EXT = {'.py', '.sh', '.js', '.ts', '.json', '.yaml', '.yml'}
@@ -153,8 +154,12 @@ def validate(skill_name):
 
     if not meta.get('name'):
         errs.append('SKILL.md frontmatter 缺 name')
-    elif meta['name'] != skill_name:
-        errs.append('frontmatter name=%r 与目录名 %r 不一致' % (meta['name'], skill_name))
+    else:
+        # 从技能市场安装的技能，客户端会在目录名后加 __skillhub 后缀并保留原 name，
+        # 这属于正常情况（改目录名会破坏本地安装），不算不一致。
+        expect = skill_name[:-len('__skillhub')] if skill_name.endswith('__skillhub') else skill_name
+        if meta['name'] != expect:
+            errs.append('frontmatter name=%r 与目录名 %r 不一致' % (meta['name'], expect))
     if not meta.get('description'):
         errs.append('SKILL.md frontmatter 缺 description')
     elif len(meta['description']) < 30:

@@ -1,13 +1,14 @@
 ---
 name: quark-to-baidu
 description: 把夸克网盘的资源搬运到百度网盘——整目录、单个文件、别人的分享链接三种来源，自动完成「取直链 → 本地暂存 → 上传 → 清本地」，支持断点续跑、同名跳过、失败重试、目录层级与中文文件名完整保留。当用户说「夸克转百度」「网盘搬家」「夸克搬到百度」「夸克资源传到百度网盘」「迁移网盘文件」「把夸克里的某某弄到百度」，或提到夸克网盘、pan.quark.cn、百度网盘、bdpan 且涉及两者之间的文件转移时，都应使用本技能。不适用于方向相反的搬运（百度 → 夸克）、也不适用于没有本地磁盘可暂存的纯云端场景。
+description_en: Transfer files from Quark Cloud Drive to Baidu Netdisk — whole folders, single files, or shared links. Automated download-and-upload with resumable state, duplicate skipping, retry and directory structure preservation.
+display_name: 夸克转百度网盘
+display_name_en: Quark to Baidu Netdisk
 license: MIT
 compatibility: 需要 Python 3.8+（仅标准库）；需要 bdpan CLI 且已完成百度 OAuth 授权；需要有效的夸克 Cookie（可用本技能自带的扫码脚本获取）。写入位置受限于百度 /apps/bdpan/ 作用域。
+description_zh: 把夸克网盘的资源搬运到百度网盘，支持整目录、单文件、分享链接三种来源，自动完成取直链、本地暂存、上传、清理，支持断点续跑与失败重试。
 metadata:
   version: 1.0.0
-  display_name: 夸克转百度网盘
-  display_name_en: Quark to Baidu Netdisk
-  description_en: Transfer files from Quark Cloud Drive to Baidu Netdisk — whole folders, single files, or shared links. Automated download-and-upload with resumable state, duplicate skipping, retry and directory structure preservation.
   tags:
     - netdisk
     - quark

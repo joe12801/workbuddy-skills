@@ -47,7 +47,9 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SDK = r'C:/Users/Administrator/AppData/Local/Temp/oci_sdk'
+# OCI SDK 目录：优先环境变量，其次技能内的 vendor 目录。不要写死本机路径，
+# 换台机器就找不到了。
+SDK = os.environ.get('OCI_SDK_PATH') or os.path.join(ROOT, 'vendor', 'oci_sdk')
 if os.path.isdir(SDK):
     sys.path.insert(0, SDK)
 
